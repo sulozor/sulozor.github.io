@@ -1,0 +1,882 @@
+<!doctype html><meta charset="utf-8"><title>Prospero's Coin modifiers</title>
+<style>
+body{font:14px system-ui;background:#16161a;color:#ddd;margin:20px}
+h1{font-size:20px;color:#e8c37a} .bar{position:sticky;top:0;background:#16161a;padding:8px 0;z-index:1}
+input[type=search]{width:320px;padding:6px;background:#222;color:#eee;border:1px solid #444}
+label{margin-left:14px} table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid #2c2c33;vertical-align:top;text-align:left}
+th{color:#999;font-weight:600;cursor:pointer;user-select:none} th:hover{color:#ddd} .name{color:#e8c37a;font-weight:600} .id,.raw{font:12px monospace;color:#888}
+.effect{color:#9fb8ff} tr.dead{opacity:.45} .zero{color:#e07070} .none{color:#666;font-style:italic}
+tr.prefix .name{color:#8fd18f}
+</style>
+<h1>Prospero's Coin modifiers — patch 1.0.0.2</h1>
+<p>Can roll: 180 suffixes and 71 prefixes (each prefix has two tiers). All of them have weight 1. Rows with weight 0 can't roll and are greyed out. Raw values are as stored in the game data; the game text is rendered from the game's description files.</p>
+<div class="bar"><input type="search" id="q" placeholder="Search name, effect or stat…">
+<label><input type="checkbox" id="suf" checked> suffixes</label>
+<label><input type="checkbox" id="pre" checked> prefixes</label>
+<label><input type="checkbox" id="dead"> show weight 0</label> <span id="n"></span></div>
+<table><thead><tr><th>Modifier</th><th>Type</th><th>Effect (game text)</th><th>Raw stats</th><th>Min level ▲</th><th>Weight</th></tr></thead>
+<tbody><tr class="suffix rollable">
+<td><div class="name">ASolid Plan</div><div class="id">AssassinCoinASolidPlan1</div></td>
+<td>suffix</td><td class="effect">(30-40)% increased Reservation Efficiency of Skills</td><td class="raw">base_reservation_efficiency_+% = 30 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Ancestral Empowerment</div><div class="id">AssassinCoinAncestralEmpowerment1</div></td>
+<td>suffix</td><td class="effect">Ancestrally Boosted Attacks deal (40-60)% increased Damage</td><td class="raw">ancestral_boosted_attack_damage_+% = 40 to 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Answered Call</div><div class="id">AssassinCoinAnsweredCall1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 1</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Anvils Weight</div><div class="id">AssassinCoinAnvilsWeight1</div></td>
+<td>suffix</td><td class="effect">Break (30-40)% increased Armour</td><td class="raw">armour_break_amount_+% = 30 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Apexofthe Moment</div><div class="id">AssassinCoinApexoftheMoment1</div></td>
+<td>suffix</td><td class="effect">Enemies in your Presence are Slowed by 10%</td><td class="raw">ascendancy_chronomancer_apex_of_the_moment_base_slow_aura_value = -10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Adaptive Capability</div><div class="id">AssassinAdaptiveCapability1</div></td>
+<td>suffix</td><td class="effect">Equipment and Skill Gems have (15-20)% reduced Attribute Requirements</td><td class="raw">global_item_attribute_requirements_+% = -20 to -15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Advanced Thaumaturgy</div><div class="id">AssassinAdvancedThaumaturgy1</div></td>
+<td>suffix</td><td class="effect">+(6-10)% to Quality of all Skills</td><td class="raw">all_skill_gem_quality_+ = 6 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Bolstering Implants</div><div class="id">AssassinBolsteringImplants1</div></td>
+<td>suffix</td><td class="effect">+1 to Level of all Skills with a Strength requirement</td><td class="raw">strength_skill_gem_level_+ = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Assassin Essence Of Virtue</div><div class="id">AssassinEssenceOfVirtue1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Integrated Efficiency</div><div class="id">AssassinIntegratedEfficiency1</div></td>
+<td>suffix</td><td class="effect">Skills deal (10-12)% increased Damage per Connected Red Support Gem</td><td class="raw">skills_gain_damage_+%_per_sockted_or_adjacent_red_support_gem = 10 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Integrated Efficiency</div><div class="id">AssassinIntegratedEfficiency2</div></td>
+<td>suffix</td><td class="effect">Skills have (3-4)% increased Skill Speed per Connected Green Support Gem</td><td class="raw">skills_gain_skill_speed_+%_per_sockted_or_adjacent_green_support_gem = 3 to 4</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Integrated Efficiency</div><div class="id">AssassinIntegratedEfficiency3</div></td>
+<td>suffix</td><td class="effect">Skills have (6-8)% increased Critical Hit Chance per Connected Blue Support Gem</td><td class="raw">skills_gain_critical_strike_chance_+%_per_sockted_or_adjacent_blue_support_gem = 6 to 8</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Assassin Judge Jury Executioner</div><div class="id">AssassinJudgeJuryExecutioner1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Motoric Implants</div><div class="id">AssassinMotoricImplants1</div></td>
+<td>suffix</td><td class="effect">+1 to Level of all Skills with an Intelligence requirement</td><td class="raw">intelligence_skill_gem_level_+ = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Neurological Implants</div><div class="id">AssassinNeurologicalImplants1</div></td>
+<td>suffix</td><td class="effect">+1 to Level of all Skills with a Dexterity requirement</td><td class="raw">dexterity_skill_gem_level_+ = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Assassin Pitiless Killer</div><div class="id">AssassinPitilessKiller1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Polish That Gear</div><div class="id">AssassinPolishThatGear1</div></td>
+<td>suffix</td><td class="effect">Gain Deflection Rating equal to (8-10)% of Armour</td><td class="raw">base_deflection_rating_%_of_armour = 8 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Polish That Gear</div><div class="id">AssassinPolishThatGear2</div></td>
+<td>suffix</td><td class="effect">Gain (50-60)% of Evasion Rating as extra Ailment Threshold</td><td class="raw">evasion_rating_%_to_gain_as_ailment_threshold = 50 to 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Right Where We Want Them</div><div class="id">AssassinRightWhereWeWantThem1</div></td>
+<td>suffix</td><td class="effect">Physical Damage is Pinning</td><td class="raw">base_physical_damage_can_pin = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Right Where We Want Them</div><div class="id">AssassinRightWhereWeWantThem2</div></td>
+<td>suffix</td><td class="effect">Pinned enemies cannot perform actions</td><td class="raw">pin_stops_enemies = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Assassin Stay Light Use Cover</div><div class="id">AssassinStayLightUseCover1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Suppressing Fire</div><div class="id">AssassinSuppressingFire1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final = 15 to 18</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Whoever Pays Best</div><div class="id">AssassinWhoeverPaysBest1</div></td>
+<td>suffix</td><td class="effect">Banners gain 4 Glory per second</td><td class="raw">banners_gain_X_glory_per_second = 4</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Avatarof Evolution</div><div class="id">AssassinCoinAvatarofEvolution1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Avidiy</div><div class="id">AssassinCoinAvidiy1</div></td>
+<td>suffix</td><td class="effect">(20-30)% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge</td><td class="raw">chance_to_gain_1_more_frenzy_charge_% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Azmeri Brew</div><div class="id">AssassinCoinAzmeriBrew1</div></td>
+<td>suffix</td><td class="effect">(80-100)% of Mana Recovery from Flasks also applies to Life</td><td class="raw">mana_recovery_from_flasks_also_recovers_life_% = 80 to 100</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Azmeri Brew</div><div class="id">AssassinCoinAzmeriBrew2</div></td>
+<td>suffix</td><td class="effect">(40-50)% of Life Recovery from Flasks also applies to Mana</td><td class="raw">life_recovery_from_flasks_also_recovers_mana_% = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Back Stabs</div><div class="id">AssassinCoinBackStabs1</div></td>
+<td>suffix</td><td class="effect">Hits have (35-50)% chance to ignore Enemy Monster Physical Damage Reduction</td><td class="raw">hits_ignore_enemy_monster_physical_damage_reduction_%_chance = 35 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Baryaof Kelari</div><div class="id">AssassinCoinBaryaofKelari1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Baryaof Navira</div><div class="id">AssassinCoinBaryaofNavira1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Baryaof Rhuzan</div><div class="id">AssassinCoinBaryaofRhuzan1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Beidats Gaze</div><div class="id">AssassinCoinBeidatsGaze1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Beidats Hand</div><div class="id">AssassinCoinBeidatsHand1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Beidats Will</div><div class="id">AssassinCoinBeidatsWill1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Blackened Heart</div><div class="id">AssassinCoinBlackenedHeart1</div></td>
+<td>suffix</td><td class="effect">1% increased Magnitude of Unholy Might Buffs you grant per 100 maximum Mana</td><td class="raw">unholy_might_granted_magnitude_+%_per_100_maximum_mana = 1</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Brew Concoction</div><div class="id">AssassinCoinBrewConcoction1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Bullseye</div><div class="id">AssassinCoinBullseye1</div></td>
+<td>suffix</td><td class="effect">Apply (2-3) Critical Weakness to Enemies when Consuming a Mark on them</td><td class="raw">apply_X_critical_weakness_on_consuming_mark = 2 to 3</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Called Shots</div><div class="id">AssassinCoinCalledShots1</div></td>
+<td>suffix</td><td class="effect">(25-30)% increased Effect of your Mark Skills</td><td class="raw">mark_effect_+% = 25 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Cathas Balance</div><div class="id">AssassinCoinCathasBalance1</div></td>
+<td>suffix</td><td class="effect">Companions gain added Attack damage equal to (20-25)% of your main hand Weapon&#x27;s damage</td><td class="raw">weapon_damage_%_granted_to_companions = 20 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Chayulas Gift</div><div class="id">AssassinCoinChayulasGift1</div></td>
+<td>suffix</td><td class="effect">(5-10)% of Physical Damage taken as Chaos Damage</td><td class="raw">physical_hit_and_dot_damage_%_taken_as_chaos = 5 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Chayulas Gift</div><div class="id">AssassinCoinChayulasGift2</div></td>
+<td>suffix</td><td class="effect">+(3-5)% to Maximum Chaos Resistance</td><td class="raw">base_maximum_chaos_damage_resistance_% = 3 to 5</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Coal Stoker</div><div class="id">AssassinCoinCoalStoker1</div></td>
+<td>suffix</td><td class="effect">+(10-12)% to all Elemental Resistances</td><td class="raw">base_resist_all_elements_% = 10 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Colossal Capacity</div><div class="id">AssassinCoinColossalCapacity1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Crimson Power</div><div class="id">AssassinCoinCrimsonPower1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">gain_%_life_from_body_es = 15 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Crushing Impacts</div><div class="id">AssassinCoinCrushingImpacts1</div></td>
+<td>suffix</td><td class="effect">(7-10)% more Damage against Heavy Stunned Enemies</td><td class="raw">titan_damage_+%_final_against_heavy_stunned_enemies = 7 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Crystalline Phylactory</div><div class="id">AssassinCoinCrystallinePhylactory1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Dreamers Path</div><div class="id">AssassinCoinDreamersPath1</div></td>
+<td>suffix</td><td class="effect">Minions Revive (25-35)% faster if all your Minions are Companions</td><td class="raw">minion_resummon_speed_+%_if_all_active_minions_are_companions = 25 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Druidic Champion</div><div class="id">AssassinCoinDruidicChampion1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Earthbreaker</div><div class="id">AssassinCoinEarthbreaker1</div></td>
+<td>suffix</td><td class="effect">(10-15)% Surpassing chance for Slam Skills you use yourself to cause an Aftershock</td><td class="raw">your_slam_aftershock_chance_% = 10 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Elemental Expression</div><div class="id">AssassinCoinElementalExpression1</div></td>
+<td>suffix</td><td class="effect">(7-10)% increased Strength</td><td class="raw">strength_+% = 7 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Elemental Expression</div><div class="id">AssassinCoinElementalExpression2</div></td>
+<td>suffix</td><td class="effect">(7-10)% increased Dexterity</td><td class="raw">dexterity_+% = 7 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Elemental Expression</div><div class="id">AssassinCoinElementalExpression3</div></td>
+<td>suffix</td><td class="effect">(7-10)% increased Intelligence</td><td class="raw">intelligence_+% = 7 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Elemental Expression</div><div class="id">AssassinCoinElementalExpression4</div></td>
+<td>suffix</td><td class="effect">Triggered Spells deal (40-50)% increased Spell Damage</td><td class="raw">triggered_spell_spell_damage_+% = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Endless Munitions</div><div class="id">AssassinCoinEndlessMunitions1</div></td>
+<td>suffix</td><td class="effect">+(40-50)% Surpassing chance to fire an additional Projectile</td><td class="raw">chance_to_fire_1_additional_projectile_%_with_rollover = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Enduring Elixers</div><div class="id">AssassinCoinEnduringElixers1</div></td>
+<td>suffix</td><td class="effect">(60-80)% increased Flask Effect Duration</td><td class="raw">flask_duration_+% = 60 to 80</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Enter The Dark</div><div class="id">AssassinCoinEnterTheDark1</div></td>
+<td>suffix</td><td class="effect">Inflict 1 Critical Weakness on Enemies within 3 metres of Shades you create</td><td class="raw">apply_X_stacks_of_critical_weakness_on_enemies_within_3m_of_shades_you_create = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Eternal Life</div><div class="id">AssassinCoinEternalLife1</div></td>
+<td>suffix</td><td class="effect">0% of Maximum Life Converted to Energy Shield</td><td class="raw">maximum_life_%_to_convert_to_maximum_energy_shield = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Far Shot</div><div class="id">AssassinCoinFarShot1</div></td>
+<td>suffix</td><td class="effect">Projectiles deal (7-10)% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres</td><td class="raw">deadeye_projectile_damage_+%_final_max_as_distance_travelled_decreases = 7 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Fire Spell On Hit</div><div class="id">AssassinCoinFireSpellOnHit1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Forced Outcome</div><div class="id">AssassinCoinForcedOutcome1</div></td>
+<td>suffix</td><td class="effect">Gain 10% increased Critical Hit Chance each second, up to 40%. This Critical Hit Chance is lost whenever you Critically Hit</td><td class="raw">has_killstreak_inevitable_criticals = 1<br>killstreak_inevitable_criticals_critical_strike_chance_+%_per_second = 10<br>killstreak_inevitable_criticals_critical_strike_chance_+%_cap = 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Forceof Will</div><div class="id">AssassinCoinForceofWill1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">arcane_surge_effect_on_self_+%_per_10%_missing_mana = 8 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Forged In Flame</div><div class="id">AssassinCoinForgedInFlame1</div></td>
+<td>suffix</td><td class="effect">+(1-3)% to all maximum Resistances</td><td class="raw">additional_maximum_all_resistances_% = 1 to 3</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Furious Wellspring</div><div class="id">AssassinCoinFuriousWellspring1</div></td>
+<td>suffix</td><td class="effect">+(6-10) to Maximum Rage</td><td class="raw">maximum_rage = 6 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Gathering Winds</div><div class="id">AssassinCoinGatheringWinds1</div></td>
+<td>suffix</td><td class="effect">Gain 1 Tailwind when you enter Stealth</td><td class="raw">gain_X_tailwind_stacks_when_entering_stealth = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Grasp Of The Void</div><div class="id">AssassinCoinGraspOfTheVoid1</div></td>
+<td>suffix</td><td class="effect">(40-60)% increased damage with Shades</td><td class="raw">damage_with_shades_+% = 40 to 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Grasp Of The Void</div><div class="id">AssassinCoinGraspOfTheVoid2</div></td>
+<td>suffix</td><td class="effect">(20-30)% increased Cooldown Recovery Rate</td><td class="raw">base_cooldown_speed_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Grasping Wounds</div><div class="id">AssassinCoinGraspingWounds1</div></td>
+<td>suffix</td><td class="effect">(6-10)% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead</td><td class="raw">lose_%_of_life_loss_over_4_seconds_instead = 6 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Harmony Within</div><div class="id">AssassinCoinHarmonyWithin1</div></td>
+<td>suffix</td><td class="effect">(15-30)% of Damage is taken from Mana before Life</td><td class="raw">base_damage_removed_from_mana_before_life_% = 15 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Heavy Snows</div><div class="id">AssassinCoinHeavySnows1</div></td>
+<td>suffix</td><td class="effect">(30-40)% increased Magnitude of Chill you inflict</td><td class="raw">chill_effect_+% = 30 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Herald Of The Dreamer</div><div class="id">AssassinCoinHeraldOfTheDreamer1</div></td>
+<td>suffix</td><td class="effect">Herald Skills deal (40-60)% increased Damage</td><td class="raw">damage_+%_with_herald_skills = 40 to 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Hollow Focus</div><div class="id">AssassinCoinHollowFocus1</div></td>
+<td>suffix</td><td class="effect">(20-30)% increased Skill Effect Duration</td><td class="raw">skill_effect_duration_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Hollow Form</div><div class="id">AssassinCoinHollowForm1</div></td>
+<td>suffix</td><td class="effect">(15-25)% chance when you gain a Power Charge to gain an additional Power Charge</td><td class="raw">chance_to_gain_1_more_power_charge_% = 15 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Hollow Form</div><div class="id">AssassinCoinHollowForm2</div></td>
+<td>suffix</td><td class="effect">(40-50)% increased Damage while Channelling</td><td class="raw">damage_+%_while_channelling = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Hollow Resonance</div><div class="id">AssassinCoinHollowResonance1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">IAm The Blizzard</div><div class="id">AssassinCoinIAmTheBlizzard1</div></td>
+<td>suffix</td><td class="effect">Gain (5-10)% of Damage as Extra Cold Damage</td><td class="raw">non_skill_base_all_damage_%_to_gain_as_cold = 5 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">IAm The Blizzard</div><div class="id">AssassinCoinIAmTheBlizzard2</div></td>
+<td>suffix</td><td class="effect">On Freezing Enemies create Chilled Ground</td><td class="raw">create_chilling_ground_on_freeze = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">IAm The Thunder</div><div class="id">AssassinCoinIAmTheThunder1</div></td>
+<td>suffix</td><td class="effect">Gain (5-10)% of Damage as Extra Lightning Damage</td><td class="raw">non_skill_base_all_damage_%_to_gain_as_lightning = 5 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">IAm The Thunder</div><div class="id">AssassinCoinIAmTheThunder2</div></td>
+<td>suffix</td><td class="effect">(5-7)% chance on Shocking Enemies to created Shocked Ground</td><td class="raw">chance_%_to_create_shocking_ground_on_shock = 5 to 7</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Idolatry</div><div class="id">AssassinCoinIdolatry1</div></td>
+<td>suffix</td><td class="effect">(1-2)% increased Reservation Efficiency of Skills per Idol in your Equipment</td><td class="raw">reservation_efficiency_+%_of_skills_per_socketed_idol = 1 to 2</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Idolatry</div><div class="id">AssassinCoinIdolatry2</div></td>
+<td>suffix</td><td class="effect">Companions deal (6-8)% increased damage per Idol in your Equipment</td><td class="raw">companion_damage_+%_per_socketed_idol = 6 to 8</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Impoding Impacts</div><div class="id">AssassinCoinImpodingImpacts1</div></td>
+<td>suffix</td><td class="effect">(30-40)% increased effect of Fully Broken Armour</td><td class="raw">broken_armour_and_sundered_armour_debuff_effect_+% = 30 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Incessant Cacophony</div><div class="id">AssassinCoinIncessantCacophony1</div></td>
+<td>suffix</td><td class="effect">Curse Skills have 100% increased Skill Effect Duration</td><td class="raw">curse_skill_effect_duration_+% = 100</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Into The Breach</div><div class="id">AssassinCoinIntoTheBreach1</div></td>
+<td>suffix</td><td class="effect">(15-25)% chance for Remnants you pick up to count as picking up an additional Remnant</td><td class="raw">created_remnants_have_%_chance_to_duplicate_pick_up_results = 15 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Intricate Sigils</div><div class="id">AssassinCoinIntricateSigils1</div></td>
+<td>suffix</td><td class="effect">Has 1 Charm Slot</td><td class="raw">local_charm_slots = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Jade Heritage</div><div class="id">AssassinCoinJadeHeritage1</div></td>
+<td>suffix</td><td class="effect">(2-4)% additional Physical Damage Reduction</td><td class="raw">base_additional_physical_damage_reduction_% = 2 to 4</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Keeper Of The Flame</div><div class="id">AssassinCoinKeeperOfTheFlame1</div></td>
+<td>suffix</td><td class="effect">Companions deal (40-60)% increased Damage</td><td class="raw">companion_damage_+% = 40 to 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Kelaris Judgement</div><div class="id">AssassinCoinKelarisJudgement1</div></td>
+<td>suffix</td><td class="effect">Minions cause (50-100)% increased Stun Buildup</td><td class="raw">minion_hit_damage_stun_multiplier_+% = 50 to 100</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Kelaris Malediction</div><div class="id">AssassinCoinKelarisMalediction1</div></td>
+<td>suffix</td><td class="effect">(30-50)% increased Blind Effect</td><td class="raw">blind_effect_+% = 30 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Lead Me Through Grace</div><div class="id">AssassinCoinLeadMeThroughGrace1</div></td>
+<td>suffix</td><td class="effect">(10-15)% increased Spirit</td><td class="raw">spirit_+% = 10 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Lucid Dreaming</div><div class="id">AssassinCoinLucidDreaming1</div></td>
+<td>suffix</td><td class="effect">Remnants you create have (25-35)% increased effect</td><td class="raw">remnant_effect_+% = 25 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Lurk In The Shadows</div><div class="id">AssassinCoinLurkInTheShadows1</div></td>
+<td>suffix</td><td class="effect">+(4-5) to Maximum Darkness</td><td class="raw">maximum_darkness = 4 to 5</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Manifest Weapon</div><div class="id">AssassinCoinManifestWeapon1</div></td>
+<td>suffix</td><td class="effect">(30-50)% increased Damage while your Companion is in your Presence</td><td class="raw">damage_+%_while_in_presence_of_companion = 30 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Martial Adept</div><div class="id">AssassinCoinMartialAdept1</div></td>
+<td>suffix</td><td class="effect">(40-50)% chance to build an additional Combo on Hit</td><td class="raw">additional_combo_gain_chance_% = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Meditate</div><div class="id">AssassinCoinMeditate1</div></td>
+<td>suffix</td><td class="effect">(20-30)% increased Energy Shield Recharge Rate</td><td class="raw">energy_shield_recharge_rate_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Mountainsplitter</div><div class="id">AssassinCoinMountainsplitter1</div></td>
+<td>suffix</td><td class="effect">Slam Skills you use yourself have (15-25)% increased Aftershock Area of Effect</td><td class="raw">your_aftershock_area_of_effect_+% = 15 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Muliplying Squalls Cold Limit</div><div class="id">AssassinCoinMuliplyingSquallsColdLimit1</div></td>
+<td>suffix</td><td class="effect">+1 to Limit for Cold Skills</td><td class="raw">cold_skill_limit_+ = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Muliplying Squalls Fire Limit</div><div class="id">AssassinCoinMuliplyingSquallsFireLimit1</div></td>
+<td>suffix</td><td class="effect">+1 to Limit for Fire Skills</td><td class="raw">fire_skill_limit_+ = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Muliplying Squalls Lightning Limit</div><div class="id">AssassinCoinMuliplyingSquallsLightningLimit1</div></td>
+<td>suffix</td><td class="effect">+1 to Limit for Lightning Skills</td><td class="raw">lightning_skill_limit_+ = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Mysterious Lineage</div><div class="id">AssassinCoinMysteriousLineage1</div></td>
+<td>suffix</td><td class="effect">(4-6)% increased maximum Life</td><td class="raw">maximum_life_+% = 4 to 6</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Mystic Attunement</div><div class="id">AssassinCoinMysticAttunement1</div></td>
+<td>suffix</td><td class="effect">(10-12)% increased bonuses gained from Equipped Rings and Amulets</td><td class="raw">equipped_jewellery_effect_of_bonuses_+% = 10 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Naviras Fracturing</div><div class="id">AssassinCoinNavirasFracturing1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Naviras Oasis</div><div class="id">AssassinCoinNavirasOasis1</div></td>
+<td>suffix</td><td class="effect">Flasks gain 1 charges per Second</td><td class="raw">generate_x_charges_for_any_flask_per_minute = 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Naviras Well</div><div class="id">AssassinCoinNavirasWell1</div></td>
+<td>suffix</td><td class="effect">(20-30)% increased Energy Shield Recovery rate</td><td class="raw">energy_shield_recovery_rate_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Necromantic Conduit</div><div class="id">AssassinCoinNecromanticConduit1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">No Mercy</div><div class="id">AssassinCoinNoMercy1</div></td>
+<td>suffix</td><td class="effect">(8-10)% increased Magnitude of Poison you inflict per Shade you have</td><td class="raw">poison_effect_+%_per_shade_you_have = 8 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Nowand Again Echo</div><div class="id">AssassinCoinNowandAgainEcho1</div></td>
+<td>suffix</td><td class="effect">Cascadable Spells have (12-15)% chance to Echo</td><td class="raw">ascendancy_spell_deja_vu_skill_echo_chance_% = 12 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Overwhelming Toxicity</div><div class="id">AssassinCoinOverwhelmingToxicity1</div></td>
+<td>suffix</td><td class="effect">Targets can be affected by +1 of your Poisons at the same time<br>20% less Poison Duration</td><td class="raw">number_of_additional_poison_stacks = 1<br>pathfinder_poison_duration_+%_final = -20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Penetrate</div><div class="id">AssassinCoinPenetrate1</div></td>
+<td>suffix</td><td class="effect">Attacks using your Weapons have Added Physical Damage equal / to (8-11)% of the Accuracy Rating on the Weapon</td><td class="raw">real_weapon_attack_added_physical_damage_%_of_weapon_item_accuracy = 8 to 11</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Point Blank</div><div class="id">AssassinCoinPointBlank1</div></td>
+<td>suffix</td><td class="effect">Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach (7-10)% after 7 metres</td><td class="raw">deadeye_projectile_damage_+%_final_max_as_distance_travelled_increases = 7 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Priceof Power</div><div class="id">AssassinCoinPriceofPower1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final = 10 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Protect Me From Harm</div><div class="id">AssassinCoinProtectMeFromHarm1</div></td>
+<td>suffix</td><td class="effect">Gain (12-18)% of Evasion Rating as extra Armour</td><td class="raw">evasion_rating_%_to_gain_as_armour = 12 to 18</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Pyromantic Pact</div><div class="id">AssassinCoinPyromanticPact1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana = 1<br>pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost = 2</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Quicksand Hourglass</div><div class="id">AssassinCoinQuicksandHourglass1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Reactive Growth</div><div class="id">AssassinCoinReactiveGrowth1</div></td>
+<td>suffix</td><td class="effect">Adapt to the highest Elemental Damage Type of each Hit you take<br>(4-5)% less Damage taken of each Elemental Damage Type per matching Adaptation</td><td class="raw">base_max_adaptations = 3<br>gain_X_adaptation_matching_type_when_hit_by_elemental_damage = 1<br>ascendancy_druid_shaman_elemental_damage_taken_+%_final_per_matching_adaptation = -5 to -4</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Reaper</div><div class="id">AssassinCoinReaper1</div></td>
+<td>suffix</td><td class="effect">Consume all Power Charges when you enter Stealth to gain equivalent Reaper&#x27;s Touch</td><td class="raw">consume_all_power_charges_on_entering_stealth_to_gain_reapers_touch_per_power_charge_consumed = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Refracted Infusion</div><div class="id">AssassinCoinRefractedInfusion1</div></td>
+<td>suffix</td><td class="effect">(30-50)% chance when collecting an Elemental Infusion to gain another different Elemental Infusion</td><td class="raw">chance_%_for_extra_infusion_on_infused_remnant_pickup = 30 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Relentless Pursuit</div><div class="id">AssassinCoinRelentlessPursuit1</div></td>
+<td>suffix</td><td class="effect">(25-40)% reduced Slowing Potency of Debuffs on You</td><td class="raw">base_slow_potency_+% = -40 to -25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Renlys Training</div><div class="id">AssassinCoinRenlysTraining1</div></td>
+<td>suffix</td><td class="effect">(20-30)% increased Block chance</td><td class="raw">block_chance_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Rhuzans Reckoning</div><div class="id">AssassinCoinRhuzansReckoning1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Rhuzans Trap</div><div class="id">AssassinCoinRhuzansTrap1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Runic Meridians</div><div class="id">AssassinCoinRunicMeridians1</div></td>
+<td>suffix</td><td class="effect">+(1-2)% to all Elemental Resistances per Rune in your Equipment</td><td class="raw">resist_all_elements_%_per_socketed_rune = 1 to 2</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Running Assault</div><div class="id">AssassinCoinRunningAssault1</div></td>
+<td>suffix</td><td class="effect">(10-15)% reduced Movement Speed Penalty from using Skills while moving</td><td class="raw">movement_speed_penalty_+%_while_performing_action = -15 to -10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Rupturethe Soul</div><div class="id">AssassinCoinRupturetheSoul1</div></td>
+<td>suffix</td><td class="effect">Cursed Enemies killed by you, or by Allies in your Presence, have a 6% chance to explode, dealing a quarter of their maximum Life as Chaos damage</td><td class="raw">explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_% = 6<br>allies_in_presence_have_explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_% = 6</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sacred Flow</div><div class="id">AssassinCoinSacredFlow1</div></td>
+<td>suffix</td><td class="effect">+(12-18) to Spirit for each of your empty Charm slots</td><td class="raw">spirit_+_per_empty_charm_slot = 12 to 18</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sacred Rituals</div><div class="id">AssassinCoinSacredRituals1</div></td>
+<td>suffix</td><td class="effect">(15-20)% of your current Energy Shield is added to your Armour for / determining your Physical Damage Reduction from Armour</td><td class="raw">current_energy_shield_%_as_physical_damage_reduction = 15 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sanguimancy</div><div class="id">AssassinCoinSanguimancy1</div></td>
+<td>suffix</td><td class="effect">(30-50)% of Skill Mana Costs Converted to Life Costs</td><td class="raw">base_skill_cost_life_instead_of_mana_% = 30 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sanguine Tides</div><div class="id">AssassinCoinSanguineTides1</div></td>
+<td>suffix</td><td class="effect">50% increased amount of Life Leeched<br>Leech Life 30% slower</td><td class="raw">base_life_leech_amount_+% = 50<br>base_life_leech_rate_+% = -30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sap Of Nightmares</div><div class="id">AssassinCoinSapOfNightmares1</div></td>
+<td>suffix</td><td class="effect">(30-40)% increased amount of Mana Leeched</td><td class="raw">base_mana_leech_amount_+% = 30 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sap Of Nightmares</div><div class="id">AssassinCoinSapOfNightmares2</div></td>
+<td>suffix</td><td class="effect">(30-40)% increased amount of Life Leeched</td><td class="raw">base_life_leech_amount_+% = 30 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Sap Of Nightmares</div><div class="id">AssassinCoinSapOfNightmares3</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 1</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Shademaster</div><div class="id">AssassinCoinShademaster1</div></td>
+<td>suffix</td><td class="effect">+1 to Shade Limit</td><td class="raw">base_number_of_shades_limit_+ = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Shaperof Storms</div><div class="id">AssassinCoinShaperofStorms1</div></td>
+<td>suffix</td><td class="effect">Physical Damage from Hits also Contributes to Shock Chance</td><td class="raw">physical_damage_can_shock = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Shaperof Winter</div><div class="id">AssassinCoinShaperofWinter1</div></td>
+<td>suffix</td><td class="effect">Physical Damage from Hits also Contributes to Chill Magnitude</td><td class="raw">physical_damage_can_chill = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Slink Away</div><div class="id">AssassinCoinSlinkAway1</div></td>
+<td>suffix</td><td class="effect">Gain Deflection Rating equal to (10-15)% of Evasion Rating<br>(8-12)% faster start of Energy Shield Recharge</td><td class="raw">base_deflection_rating_%_of_evasion_rating = 10 to 15<br>energy_shield_delay_-% = 8 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Smiths Masterwork</div><div class="id">AssassinCoinSmithsMasterwork1</div></td>
+<td>suffix</td><td class="effect">(60-80)% increased Armour from Equipped Body Armour</td><td class="raw">body_armour_+% = 60 to 80</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Smiths Masterwork</div><div class="id">AssassinCoinSmithsMasterwork2</div></td>
+<td>suffix</td><td class="effect">(60-80)% increased Evasion Rating from Equipped Body Armour</td><td class="raw">body_armour_evasion_rating_+% = 60 to 80</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Smiths Masterwork</div><div class="id">AssassinCoinSmithsMasterwork3</div></td>
+<td>suffix</td><td class="effect">(60-80)% increased Energy Shield from Equipped Body Armour</td><td class="raw">maximum_energy_shield_from_body_armour_+% = 60 to 80</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Soulless Form Damage Bypass Energy Shield</div><div class="id">AssassinCoinSoullessFormDamageBypassEnergyShield1</div></td>
+<td>suffix</td><td class="effect">(12-18)% of Damage taken bypasses Energy Shield</td><td class="raw">base_all_damage_bypass_energy_shield_% = 12 to 18</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Soulless Form Mana Recovery Based On Life</div><div class="id">AssassinCoinSoullessFormManaRecoveryBasedOnLife1</div></td>
+<td>suffix</td><td class="effect">Regenerate Mana equal to 0.3% of maximum Life per second</td><td class="raw">regenerate_mana_equal_to_x%_of_life_per_minute = 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Stone Skin</div><div class="id">AssassinCoinStoneSkin1</div></td>
+<td>suffix</td><td class="effect">(16-24)% more Armour from Equipped Body Armour</td><td class="raw">ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final = 16 to 24</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Storms Recollection Remnant Reach</div><div class="id">AssassinCoinStormsRecollectionRemnantReach1</div></td>
+<td>suffix</td><td class="effect">Remnants can be collected from 50% further away<br>Remnants you create have (20-30)% increased effect</td><td class="raw">remnant_pickup_range_+% = 50<br>remnant_effect_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Strike True</div><div class="id">AssassinCoinStrikeTrue1</div></td>
+<td>suffix</td><td class="effect">(40-50)% increased Magnitude of Critical Weakness inflicted</td><td class="raw">critical_weakness_effect_+% = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Strike Twice</div><div class="id">AssassinCoinStrikeTwice1</div></td>
+<td>suffix</td><td class="effect">(30-40)% increased Magnitude of Shock you inflict</td><td class="raw">shock_effect_+% = 30 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sunder My Enemies</div><div class="id">AssassinCoinSunderMyEnemies1</div></td>
+<td>suffix</td><td class="effect">Critical Hits ignore non-negative Enemy Monster Elemental Resistances</td><td class="raw">critical_strikes_ignore_positive_elemental_resistances = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sunderthe Flesh</div><div class="id">AssassinCoinSundertheFlesh1</div></td>
+<td>suffix</td><td class="effect">+(1.5-3)% to Spell Critical Hit Chance<br>Maximum base Critical Hit Chance for Spells is 15%</td><td class="raw">spell_additional_critical_strike_chance_permyriad = 150 to 300<br>base_spell_critical_strike_chance_cap_is_15% = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Sustainable Practices</div><div class="id">AssassinCoinSustainablePractices1</div></td>
+<td>suffix</td><td class="effect">(15-20)% of Evasion Rating also grants Elemental Damage reduction</td><td class="raw">elemental_damage_reduction_%_from_evasion_rating = 15 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Temper Weapon</div><div class="id">AssassinCoinTemperWeapon1</div></td>
+<td>suffix</td><td class="effect">Empowered Attacks deal (40-60)% increased Damage</td><td class="raw">empowered_attack_damage_+% = 40 to 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">The Fourth Teaching Base Recharge Time</div><div class="id">AssassinCoinTheFourthTeachingBaseRechargeTime1</div></td>
+<td>suffix</td><td class="effect">-0.3 seconds to base Energy Shield Recharge delay</td><td class="raw">energy_shield_recharge_starts_X_ms_sooner = 300</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">The Fourth Teaching Recharge Rate</div><div class="id">AssassinCoinTheFourthTeachingRechargeRate1</div></td>
+<td>suffix</td><td class="effect">(14-20)% more Energy Shield Recharge Rate while on Low Energy Shield</td><td class="raw">djinn_ascendancy_energy_shield_recharge_rate_+%_final_on_low_energy_shield = 14 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">The Lesser Harm Critical</div><div class="id">AssassinCoinTheLesserHarmCritical1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">The Lesser Harm Damage</div><div class="id">AssassinCoinTheLesserHarmDamage1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">critical_chance_vs_self_is_unlucky = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">The Soul Springs Eternal</div><div class="id">AssassinCoinTheSoulSpringsEternal1</div></td>
+<td>suffix</td><td class="effect">Meta Skills have (20-30)% increased Reservation Efficiency</td><td class="raw">reservation_efficiency_+%_of_meta_skills = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">The Soul Springs Eternal</div><div class="id">AssassinCoinTheSoulSpringsEternal2</div></td>
+<td>suffix</td><td class="effect">Meta Skills gain (40-50)% increased Energy</td><td class="raw">energy_generated_+% = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Threads Of Chaos</div><div class="id">AssassinCoinThreadsOfChaos1</div></td>
+<td>suffix</td><td class="effect">(10-15)% increased Damage for each type of Elemental Ailment on Enemy</td><td class="raw">damage_+%_per_enemy_elemental_ailment = 10 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Thrilling Chase</div><div class="id">AssassinCoinThrillingChase1</div></td>
+<td>suffix</td><td class="effect">Benefits from consuming Frenzy Charges for your Skills have (15-20)% chance to be doubled</td><td class="raw">chance_%_to_double_effect_of_removing_frenzy_charges = 15 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix dead">
+<td><div class="name">Travellers Wisdom Cost Efficiency</div><div class="id">AssassinCoinTravellersWisdomCostEfficiency1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Travellers Wisdom Damage</div><div class="id">AssassinCoinTravellersWisdomDamage1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix dead">
+<td><div class="name">Travellers Wisdom Defence</div><div class="id">AssassinCoinTravellersWisdomDefence1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">dummy_stat_display_nothing = 0</td>
+<td data-v="0">0</td><td><span class="zero">0 (cannot roll)</span></td></tr><tr class="suffix rollable">
+<td><div class="name">Turningofthe Seasons Damage As Random Element</div><div class="id">AssassinCoinTurningoftheSeasonsDamageAsRandomElement1</div></td>
+<td>suffix</td><td class="effect">Gain (10-15)% of Physical Damage as Extra Damage of a random Element</td><td class="raw">non_skill_base_physical_damage_%_to_gain_as_random_element = 10 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Unbound Avatar</div><div class="id">AssassinCoinUnboundAvatar1</div></td>
+<td>suffix</td><td class="effect">(20-30)% increased Elemental Damage</td><td class="raw">elemental_damage_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Unbound Avatar</div><div class="id">AssassinCoinUnboundAvatar2</div></td>
+<td>suffix</td><td class="effect">(40-50)% increased chance to inflict Ailments</td><td class="raw">ailment_chance_+% = 40 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Unnammed Heartwood Maximum Totem</div><div class="id">AssassinCoinUnnammedHeartwoodMaximumTotem1</div></td>
+<td>suffix</td><td class="effect">+1 to maximum number of Summoned Totems</td><td class="raw">number_of_additional_totems_allowed = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Unnammed Heartwood Totem Cost Efficiency</div><div class="id">AssassinCoinUnnammedHeartwoodTotemCostEfficiency1</div></td>
+<td>suffix</td><td class="effect">(50-100)% increased Mana Cost Efficiency of Skills used by Totems</td><td class="raw">skills_used_by_totem_mana_cost_efficiency_+% = 50 to 100</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Varashtas Intuition</div><div class="id">AssassinCoinVarashtasIntuition1</div></td>
+<td>suffix</td><td class="effect"><span class="none">no game text</span></td><td class="raw">elemental_damage_removed_from_mana_before_life_% = 30 to 50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Vitality Siphon</div><div class="id">AssassinCoinVitalitySiphon1</div></td>
+<td>suffix</td><td class="effect">(5-7.5)% of Spell Damage Leeched as Life</td><td class="raw">base_life_leech_from_all_spell_damage_permyriad = 500 to 750</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Warcallers Bellow</div><div class="id">AssassinCoinWarcallersBellow1</div></td>
+<td>suffix</td><td class="effect">Warcries Explode Corpses dealing (5-8)% of their Life as Physical Damage</td><td class="raw">corpses_in_your_area_of_effect_explode_dealing_%_maximum_life_physical_damage_on_warcry = 5 to 8</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Watch How IDo It</div><div class="id">AssassinCoinWatchHowIDoIt1</div></td>
+<td>suffix</td><td class="effect">Allies in your Presence gain added Attack Damage equal / to (10-12)% of your main hand Weapon&#x27;s damage</td><td class="raw">aura_grant_%_base_main_hand_attack_damage_to_nearby_allies = 10 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Way Of The Mountain</div><div class="id">AssassinCoinWayOfTheMountain1</div></td>
+<td>suffix</td><td class="effect">(35-45)% increased Immobilisation Buildup</td><td class="raw">hit_damage_immobilisation_multiplier_+% = 35 to 45</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Way Of The Stonefist</div><div class="id">AssassinCoinWayOfTheStonefist1</div></td>
+<td>suffix</td><td class="effect">(40-60)% increased Damage with Unarmed Attacks</td><td class="raw">unarmed_damage_+% = 40 to 60</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Ruin</div><div class="id">AssassinCoinWeaponMasteryRuin1</div></td>
+<td>suffix</td><td class="effect">Strikes deal Splash Damage</td><td class="raw">melee_splash = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Whispersofthe Flesh</div><div class="id">AssassinCoinWhispersoftheFlesh1</div></td>
+<td>suffix</td><td class="effect">Targets Cursed by you have (50-100)% reduced Life Regeneration Rate</td><td class="raw">enemies_cursed_by_you_have_life_regeneration_rate_+% = -100 to -50</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Wildwood Persistence</div><div class="id">AssassinCoinWildwoodPersistence1</div></td>
+<td>suffix</td><td class="effect">(5-6)% increased Life Recovery rate per 5% missing Unreserved Life</td><td class="raw">life_recovery_rate_+%_per_5%_missing_life = 5 to 6</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Wildwood Persistence</div><div class="id">AssassinCoinWildwoodPersistence2</div></td>
+<td>suffix</td><td class="effect">Corrupted Blood cannot be inflicted on you</td><td class="raw">cannot_be_inflicted_by_corrupted_blood = 1</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Wooden Wall</div><div class="id">AssassinCoinWoodenWall1</div></td>
+<td>suffix</td><td class="effect">(8-12)% of Damage from Hits is taken from your nearest Totem&#x27;s Life before you</td><td class="raw">damage_removed_from_your_nearest_totem_before_life_or_es_% = 8 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Additional Maximum Impale</div><div class="id">AssassinCoinPrefixAdditionalMaximumImpale1<br>AssassinCoinPrefixAdditionalMaximumImpale2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> You can apply +(2-3) Maximum Impales on targets<br><b>T2</b> You can apply +(3-4) Maximum Impales on targets</td><td class="raw"><b>T1</b> number_of_additional_maximum_impale_stacks = 2 to 3<br><b>T2</b> number_of_additional_maximum_impale_stacks = 3 to 4</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Ailment Effect</div><div class="id">AssassinCoinPrefixAilmentEffect1<br>AssassinCoinPrefixAilmentEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-15)% increased Magnitude of Ailments you inflict<br><b>T2</b> (14-25)% increased Magnitude of Ailments you inflict</td><td class="raw"><b>T1</b> ailment_effect_+% = 10 to 15<br><b>T2</b> ailment_effect_+% = 14 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">All Defences</div><div class="id">AssassinCoinPrefixAllDefences1<br>AssassinCoinPrefixAllDefences2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-16)% increased Global Armour, Evasion and Energy Shield<br><b>T2</b> (14-25)% increased Global Armour, Evasion and Energy Shield</td><td class="raw"><b>T1</b> global_armour_evasion_energy_shield_+% = 10 to 16<br><b>T2</b> global_armour_evasion_energy_shield_+% = 14 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Ambush Damage</div><div class="id">AssassinCoinPrefixAmbushDamage1<br>AssassinCoinPrefixAmbushDamage2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Damage with Ambushing Skills<br><b>T2</b> (20-35)% increased Damage with Ambushing Skills</td><td class="raw"><b>T1</b> ambushing_skill_damage_+% = 15 to 25<br><b>T2</b> ambushing_skill_damage_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Area Of Effect</div><div class="id">AssassinCoinPrefixAreaOfEffect1<br>AssassinCoinPrefixAreaOfEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (6-10)% increased Area of Effect<br><b>T2</b> (8-12)% increased Area of Effect</td><td class="raw"><b>T1</b> base_skill_area_of_effect_+% = 6 to 10<br><b>T2</b> base_skill_area_of_effect_+% = 8 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Attack Damage</div><div class="id">AssassinCoinPrefixAttackDamage1<br>AssassinCoinPrefixAttackDamage2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-20)% increased Attack Damage<br><b>T2</b> (18-30)% increased Attack Damage</td><td class="raw"><b>T1</b> attack_damage_+% = 15 to 20<br><b>T2</b> attack_damage_+% = 18 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Belt Flask Recovery</div><div class="id">AssassinCoinPrefixBeltFlaskRecovery1<br>AssassinCoinPrefixBeltFlaskRecovery2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Life and Mana Recovery from Flasks<br><b>T2</b> (20-35)% increased Life and Mana Recovery from Flasks</td><td class="raw"><b>T1</b> flask_life_and_mana_to_recover_+% = 15 to 25<br><b>T2</b> flask_life_and_mana_to_recover_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Blind Effect</div><div class="id">AssassinCoinPrefixBlindEffect1<br>AssassinCoinPrefixBlindEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-20)% increased Blind Effect<br><b>T2</b> (18-30)% increased Blind Effect</td><td class="raw"><b>T1</b> blind_effect_+% = 15 to 20<br><b>T2</b> blind_effect_+% = 18 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Chaos Damage</div><div class="id">AssassinCoinPrefixChaosDamage1<br>AssassinCoinPrefixChaosDamage2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (13-21)% increased Chaos Damage<br><b>T2</b> (19-31)% increased Chaos Damage</td><td class="raw"><b>T1</b> chaos_damage_+% = 13 to 21<br><b>T2</b> chaos_damage_+% = 19 to 31</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Chaos Resistance</div><div class="id">AssassinCoinPrefixChaosResistance1<br>AssassinCoinPrefixChaosResistance2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(3-7)% to Chaos Resistance<br><b>T2</b> +(7-11)% to Chaos Resistance</td><td class="raw"><b>T1</b> base_chaos_damage_resistance_% = 3 to 7<br><b>T2</b> base_chaos_damage_resistance_% = 7 to 11</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Cold Resistance</div><div class="id">AssassinCoinPrefixColdResistance1<br>AssassinCoinPrefixColdResistance2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(6-10)% to Cold Resistance<br><b>T2</b> +(8-15)% to Cold Resistance</td><td class="raw"><b>T1</b> base_cold_damage_resistance_% = 6 to 10<br><b>T2</b> base_cold_damage_resistance_% = 8 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Critical Strike Chance</div><div class="id">AssassinCoinPrefixCriticalStrikeChance1<br>AssassinCoinPrefixCriticalStrikeChance2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (6-12)% increased Critical Hit Chance<br><b>T2</b> (10-20)% increased Critical Hit Chance</td><td class="raw"><b>T1</b> critical_strike_chance_+% = 6 to 12<br><b>T2</b> critical_strike_chance_+% = 10 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Critical Strike Multiplier</div><div class="id">AssassinCoinPrefixCriticalStrikeMultiplier1<br>AssassinCoinPrefixCriticalStrikeMultiplier2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (12-20)% increased Critical Damage Bonus<br><b>T2</b> (18-28)% increased Critical Damage Bonus</td><td class="raw"><b>T1</b> base_critical_strike_multiplier_+ = 12 to 20<br><b>T2</b> base_critical_strike_multiplier_+ = 18 to 28</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Curse Effect</div><div class="id">AssassinCoinPrefixCurseEffect1<br>AssassinCoinPrefixCurseEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (6-8)% increased Curse Magnitudes<br><b>T2</b> (8-10)% increased Curse Magnitudes</td><td class="raw"><b>T1</b> curse_effect_+% = 6 to 8<br><b>T2</b> curse_effect_+% = 8 to 10</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Damage Vs Rare Or Unique</div><div class="id">AssassinCoinPrefixDamageVsRareOrUnique1<br>AssassinCoinPrefixDamageVsRareOrUnique2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Damage with Hits against Rare and Unique Enemies<br><b>T2</b> (20-30)% increased Damage with Hits against Rare and Unique Enemies</td><td class="raw"><b>T1</b> damage_+%_to_rare_and_unique_enemies = 15 to 25<br><b>T2</b> damage_+%_to_rare_and_unique_enemies = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Damage With Shades</div><div class="id">AssassinCoinPrefixDamageWithShades1<br>AssassinCoinPrefixDamageWithShades2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased damage with Shades<br><b>T2</b> (20-35)% increased damage with Shades</td><td class="raw"><b>T1</b> damage_with_shades_+% = 15 to 25<br><b>T2</b> damage_with_shades_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Damageas Extra Cold</div><div class="id">AssassinCoinPrefixDamageasExtraCold1<br>AssassinCoinPrefixDamageasExtraCold2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Gain (4-6)% of Damage as Extra Cold Damage<br><b>T2</b> Gain (5-8)% of Damage as Extra Cold Damage</td><td class="raw"><b>T1</b> non_skill_base_all_damage_%_to_gain_as_cold = 4 to 6<br><b>T2</b> non_skill_base_all_damage_%_to_gain_as_cold = 5 to 8</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Damageas Extra Fire</div><div class="id">AssassinCoinPrefixDamageasExtraFire1<br>AssassinCoinPrefixDamageasExtraFire2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Gain (4-6)% of Damage as Extra Fire Damage<br><b>T2</b> Gain (5-8)% of Damage as Extra Fire Damage</td><td class="raw"><b>T1</b> non_skill_base_all_damage_%_to_gain_as_fire = 4 to 6<br><b>T2</b> non_skill_base_all_damage_%_to_gain_as_fire = 5 to 8</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Damageas Extra Lightning</div><div class="id">AssassinCoinPrefixDamageasExtraLightning1<br>AssassinCoinPrefixDamageasExtraLightning2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Gain (4-6)% of Damage as Extra Lightning Damage<br><b>T2</b> Gain (5-8)% of Damage as Extra Lightning Damage</td><td class="raw"><b>T1</b> non_skill_base_all_damage_%_to_gain_as_lightning = 4 to 6<br><b>T2</b> non_skill_base_all_damage_%_to_gain_as_lightning = 5 to 8</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Damaging Ailment Duration</div><div class="id">AssassinCoinPrefixDamagingAilmentDuration1<br>AssassinCoinPrefixDamagingAilmentDuration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-15)% increased Duration of Damaging Ailments on Enemies<br><b>T2</b> (14-25)% increased Duration of Damaging Ailments on Enemies</td><td class="raw"><b>T1</b> damaging_ailment_duration_+% = 10 to 15<br><b>T2</b> damaging_ailment_duration_+% = 14 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Dexterity</div><div class="id">AssassinCoinPrefixDexterity1<br>AssassinCoinPrefixDexterity2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(10-20) to Dexterity<br><b>T2</b> +(15-25) to Dexterity</td><td class="raw"><b>T1</b> additional_dexterity = 10 to 20<br><b>T2</b> additional_dexterity = 15 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Electrocute Damage Increase</div><div class="id">AssassinCoinPrefixElectrocuteDamageIncrease1<br>AssassinCoinPrefixElectrocuteDamageIncrease2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Electrocute Buildup<br><b>T2</b> (20-35)% increased Electrocute Buildup</td><td class="raw"><b>T1</b> hit_damage_electrocute_multiplier_+% = 15 to 25<br><b>T2</b> hit_damage_electrocute_multiplier_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Electrocute Duration</div><div class="id">AssassinCoinPrefixElectrocuteDuration1<br>AssassinCoinPrefixElectrocuteDuration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (5-10)% increased Electrocution Duration<br><b>T2</b> (8-12)% increased Electrocution Duration</td><td class="raw"><b>T1</b> electrocute_duration_+% = 5 to 10<br><b>T2</b> electrocute_duration_+% = 8 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Elemental Damage Percent</div><div class="id">AssassinCoinPrefixElementalDamagePercent1<br>AssassinCoinPrefixElementalDamagePercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-20)% increased Elemental Damage<br><b>T2</b> (18-30)% increased Elemental Damage</td><td class="raw"><b>T1</b> elemental_damage_+% = 15 to 20<br><b>T2</b> elemental_damage_+% = 18 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Elemental Penetration</div><div class="id">AssassinCoinPrefixElementalPenetration1<br>AssassinCoinPrefixElementalPenetration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Damage Penetrates (6-10)% Elemental Resistances<br><b>T2</b> Damage Penetrates (9-15)% Elemental Resistances</td><td class="raw"><b>T1</b> reduce_enemy_elemental_resistance_% = 6 to 10<br><b>T2</b> reduce_enemy_elemental_resistance_% = 9 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Energy Generation</div><div class="id">AssassinCoinPrefixEnergyGeneration1<br>AssassinCoinPrefixEnergyGeneration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Meta Skills gain (8-15)% increased Energy<br><b>T2</b> Meta Skills gain (12-20)% increased Energy</td><td class="raw"><b>T1</b> energy_generated_+% = 8 to 15<br><b>T2</b> energy_generated_+% = 12 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Energy Shield Delay</div><div class="id">AssassinCoinPrefixEnergyShieldDelay1<br>AssassinCoinPrefixEnergyShieldDelay2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (6-10)% faster start of Energy Shield Recharge<br><b>T2</b> (9-14)% faster start of Energy Shield Recharge</td><td class="raw"><b>T1</b> energy_shield_delay_-% = 6 to 10<br><b>T2</b> energy_shield_delay_-% = 9 to 14</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Evasion Applies To Deflection</div><div class="id">AssassinCoinPrefixEvasionAppliesToDeflection1<br>AssassinCoinPrefixEvasionAppliesToDeflection2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Gain Deflection Rating equal to (8-15)% of Evasion Rating<br><b>T2</b> Gain Deflection Rating equal to (12-18)% of Evasion Rating</td><td class="raw"><b>T1</b> base_deflection_rating_%_of_evasion_rating = 8 to 15<br><b>T2</b> base_deflection_rating_%_of_evasion_rating = 12 to 18</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Exerted Attack Damage</div><div class="id">AssassinCoinPrefixExertedAttackDamage1<br>AssassinCoinPrefixExertedAttackDamage2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Empowered Attacks deal (15-25)% increased Damage<br><b>T2</b> Empowered Attacks deal (20-30)% increased Damage</td><td class="raw"><b>T1</b> empowered_attack_damage_+% = 15 to 25<br><b>T2</b> empowered_attack_damage_+% = 20 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Faster Ailment Damage For Jewel</div><div class="id">AssassinCoinPrefixFasterAilmentDamageForJewel1<br>AssassinCoinPrefixFasterAilmentDamageForJewel2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Damaging Ailments deal damage (5-10)% faster<br><b>T2</b> Damaging Ailments deal damage (8-15)% faster</td><td class="raw"><b>T1</b> damaging_ailments_deal_damage_+%_faster = 5 to 10<br><b>T2</b> damaging_ailments_deal_damage_+%_faster = 8 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Fire Resistance</div><div class="id">AssassinCoinPrefixFireResistance1<br>AssassinCoinPrefixFireResistance2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(6-10)% to Fire Resistance<br><b>T2</b> +(8-15)% to Fire Resistance</td><td class="raw"><b>T1</b> base_fire_damage_resistance_% = 6 to 10<br><b>T2</b> base_fire_damage_resistance_% = 8 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Freeze Damage Increase</div><div class="id">AssassinCoinPrefixFreezeDamageIncrease1<br>AssassinCoinPrefixFreezeDamageIncrease2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Freeze Buildup<br><b>T2</b> (20-35)% increased Freeze Buildup</td><td class="raw"><b>T1</b> hit_damage_freeze_multiplier_+% = 15 to 25<br><b>T2</b> hit_damage_freeze_multiplier_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Freeze Duration</div><div class="id">AssassinCoinPrefixFreezeDuration1<br>AssassinCoinPrefixFreezeDuration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (5-10)% increased Freeze Duration on Enemies<br><b>T2</b> (8-12)% increased Freeze Duration on Enemies</td><td class="raw"><b>T1</b> freeze_duration_+% = 5 to 10<br><b>T2</b> freeze_duration_+% = 8 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Global Cooldown Recovery</div><div class="id">AssassinCoinPrefixGlobalCooldownRecovery1<br>AssassinCoinPrefixGlobalCooldownRecovery2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-12)% increased Cooldown Recovery Rate<br><b>T2</b> (12-15)% increased Cooldown Recovery Rate</td><td class="raw"><b>T1</b> base_cooldown_speed_+% = 10 to 12<br><b>T2</b> base_cooldown_speed_+% = 12 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Global Energy Shield Percent</div><div class="id">AssassinCoinPrefixGlobalEnergyShieldPercent1<br>AssassinCoinPrefixGlobalEnergyShieldPercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-20)% increased maximum Energy Shield<br><b>T2</b> (18-30)% increased maximum Energy Shield</td><td class="raw"><b>T1</b> maximum_energy_shield_+% = 15 to 20<br><b>T2</b> maximum_energy_shield_+% = 18 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Global Evasion Rating Percent</div><div class="id">AssassinCoinPrefixGlobalEvasionRatingPercent1<br>AssassinCoinPrefixGlobalEvasionRatingPercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-20)% increased Evasion Rating<br><b>T2</b> (18-30)% increased Evasion Rating</td><td class="raw"><b>T1</b> evasion_rating_+% = 15 to 20<br><b>T2</b> evasion_rating_+% = 18 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Glory Generation</div><div class="id">AssassinCoinPrefixGloryGeneration1<br>AssassinCoinPrefixGloryGeneration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Glory generation<br><b>T2</b> (20-35)% increased Glory generation</td><td class="raw"><b>T1</b> glory_generation_+% = 15 to 25<br><b>T2</b> glory_generation_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Impale Effect</div><div class="id">AssassinCoinPrefixImpaleEffect1<br>AssassinCoinPrefixImpaleEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (12-18)% increased Impale Magnitude<br><b>T2</b> (16-25)% increased Impale Magnitude</td><td class="raw"><b>T1</b> impale_magnitude_+% = 12 to 18<br><b>T2</b> impale_magnitude_+% = 16 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Impale Surpassing Chance Extraction</div><div class="id">AssassinCoinPrefixImpaleSurpassingChanceExtraction1<br>AssassinCoinPrefixImpaleSurpassingChanceExtraction2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (12-15)% Surpassing chance to extract an additional Impale<br><b>T2</b> (15-25)% Surpassing chance to extract an additional Impale</td><td class="raw"><b>T1</b> surpassing_chance_%_to_extract_up_to_an_additional_impale_stack = 12 to 15<br><b>T2</b> surpassing_chance_%_to_extract_up_to_an_additional_impale_stack = 15 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Increased Accuracy Percent</div><div class="id">AssassinCoinPrefixIncreasedAccuracyPercent1<br>AssassinCoinPrefixIncreasedAccuracyPercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Accuracy Rating<br><b>T2</b> (20-35)% increased Accuracy Rating</td><td class="raw"><b>T1</b> accuracy_rating_+% = 15 to 25<br><b>T2</b> accuracy_rating_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Increased Ailment Threshold</div><div class="id">AssassinCoinPrefixIncreasedAilmentThreshold1<br>AssassinCoinPrefixIncreasedAilmentThreshold2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Elemental Ailment Threshold<br><b>T2</b> (20-40)% increased Elemental Ailment Threshold</td><td class="raw"><b>T1</b> ailment_threshold_+% = 15 to 25<br><b>T2</b> ailment_threshold_+% = 20 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Increased Block Chance</div><div class="id">AssassinCoinPrefixIncreasedBlockChance1<br>AssassinCoinPrefixIncreasedBlockChance2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (5-10)% increased Block chance<br><b>T2</b> (8-15)% increased Block chance</td><td class="raw"><b>T1</b> block_chance_+% = 5 to 10<br><b>T2</b> block_chance_+% = 8 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Increased Stun Threshold</div><div class="id">AssassinCoinPrefixIncreasedStunThreshold1<br>AssassinCoinPrefixIncreasedStunThreshold2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Stun Threshold<br><b>T2</b> (20-40)% increased Stun Threshold</td><td class="raw"><b>T1</b> stun_threshold_+% = 15 to 25<br><b>T2</b> stun_threshold_+% = 20 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Intelligence</div><div class="id">AssassinCoinPrefixIntelligence1<br>AssassinCoinPrefixIntelligence2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(10-20) to Intelligence<br><b>T2</b> +(15-25) to Intelligence</td><td class="raw"><b>T1</b> additional_intelligence = 10 to 20<br><b>T2</b> additional_intelligence = 15 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Life Leech Amount</div><div class="id">AssassinCoinPrefixLifeLeechAmount1<br>AssassinCoinPrefixLifeLeechAmount2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-15)% increased amount of Life Leeched<br><b>T2</b> (14-20)% increased amount of Life Leeched</td><td class="raw"><b>T1</b> base_life_leech_amount_+% = 10 to 15<br><b>T2</b> base_life_leech_amount_+% = 14 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Life Recoup For Jewel</div><div class="id">AssassinCoinPrefixLifeRecoupForJewel1<br>AssassinCoinPrefixLifeRecoupForJewel2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (4-8)% of Damage taken Recouped as Life<br><b>T2</b> (7-12)% of Damage taken Recouped as Life</td><td class="raw"><b>T1</b> damage_taken_goes_to_life_over_4_seconds_% = 4 to 8<br><b>T2</b> damage_taken_goes_to_life_over_4_seconds_% = 7 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Life Regeneration Rate</div><div class="id">AssassinCoinPrefixLifeRegenerationRate1<br>AssassinCoinPrefixLifeRegenerationRate2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-15)% increased Life Regeneration rate<br><b>T2</b> (13-19)% increased Life Regeneration rate</td><td class="raw"><b>T1</b> life_regeneration_rate_+% = 10 to 15<br><b>T2</b> life_regeneration_rate_+% = 13 to 19</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Lightning Resistance</div><div class="id">AssassinCoinPrefixLightningResistance1<br>AssassinCoinPrefixLightningResistance2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(6-10)% to Lightning Resistance<br><b>T2</b> +(8-15)% to Lightning Resistance</td><td class="raw"><b>T1</b> base_lightning_damage_resistance_% = 6 to 10<br><b>T2</b> base_lightning_damage_resistance_% = 8 to 15</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Mana Cost Efficiency</div><div class="id">AssassinCoinPrefixManaCostEfficiency1<br>AssassinCoinPrefixManaCostEfficiency2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-15)% increased Mana Cost Efficiency<br><b>T2</b> (14-20)% increased Mana Cost Efficiency</td><td class="raw"><b>T1</b> base_mana_cost_efficiency_+% = 10 to 15<br><b>T2</b> base_mana_cost_efficiency_+% = 14 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Mana Regeneration</div><div class="id">AssassinCoinPrefixManaRegeneration1<br>AssassinCoinPrefixManaRegeneration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-15)% increased Mana Regeneration Rate<br><b>T2</b> (13-19)% increased Mana Regeneration Rate</td><td class="raw"><b>T1</b> mana_regeneration_rate_+% = 10 to 15<br><b>T2</b> mana_regeneration_rate_+% = 13 to 19</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Mark Effect</div><div class="id">AssassinCoinPrefixMarkEffect1<br>AssassinCoinPrefixMarkEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Effect of your Mark Skills<br><b>T2</b> (20-35)% increased Effect of your Mark Skills</td><td class="raw"><b>T1</b> mark_effect_+% = 15 to 25<br><b>T2</b> mark_effect_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Maximum Darkness</div><div class="id">AssassinCoinPrefixMaximumDarkness1<br>AssassinCoinPrefixMaximumDarkness2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(3-5) to Maximum Darkness<br><b>T2</b> +(4-7) to Maximum Darkness</td><td class="raw"><b>T1</b> maximum_darkness = 3 to 5<br><b>T2</b> maximum_darkness = 4 to 7</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Maximum Life Increase Percent</div><div class="id">AssassinCoinPrefixMaximumLifeIncreasePercent1<br>AssassinCoinPrefixMaximumLifeIncreasePercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (3-5)% increased maximum Life<br><b>T2</b> (4-7)% increased maximum Life</td><td class="raw"><b>T1</b> maximum_life_+% = 3 to 5<br><b>T2</b> maximum_life_+% = 4 to 7</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Maximum Life On Kill Percent</div><div class="id">AssassinCoinPrefixMaximumLifeOnKillPercent1<br>AssassinCoinPrefixMaximumLifeOnKillPercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Recover (1-2)% of maximum Life on Kill<br><b>T2</b> Recover (2-3)% of maximum Life on Kill</td><td class="raw"><b>T1</b> recover_%_maximum_life_on_kill = 1 to 2<br><b>T2</b> recover_%_maximum_life_on_kill = 2 to 3</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Maximum Mana Increase Percent</div><div class="id">AssassinCoinPrefixMaximumManaIncreasePercent1<br>AssassinCoinPrefixMaximumManaIncreasePercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (3-5)% increased maximum Mana<br><b>T2</b> (4-7)% increased maximum Mana</td><td class="raw"><b>T1</b> maximum_mana_+% = 3 to 5<br><b>T2</b> maximum_mana_+% = 4 to 7</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Maximum Mana On Kill Percent</div><div class="id">AssassinCoinPrefixMaximumManaOnKillPercent1<br>AssassinCoinPrefixMaximumManaOnKillPercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Recover (1-2)% of maximum Mana on Kill<br><b>T2</b> Recover (2-3)% of maximum Mana on Kill</td><td class="raw"><b>T1</b> recover_%_maximum_mana_on_kill = 1 to 2<br><b>T2</b> recover_%_maximum_mana_on_kill = 2 to 3</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Movement Speed While Stealth</div><div class="id">AssassinCoinPrefixMovementSpeedWhileStealth1<br>AssassinCoinPrefixMovementSpeedWhileStealth2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (4-5)% increased Movement Speed while in Stealth<br><b>T2</b> (5-7)% increased Movement Speed while in Stealth</td><td class="raw"><b>T1</b> movement_speed_+%_while_in_stealth = 4 to 5<br><b>T2</b> movement_speed_+%_while_in_stealth = 5 to 7</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Movement Velocity</div><div class="id">AssassinCoinPrefixMovementVelocity1<br>AssassinCoinPrefixMovementVelocity2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (2-4)% increased Movement Speed<br><b>T2</b> (4-6)% increased Movement Speed</td><td class="raw"><b>T1</b> base_movement_velocity_+% = 2 to 4<br><b>T2</b> base_movement_velocity_+% = 4 to 6</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Physical Damage Percent</div><div class="id">AssassinCoinPrefixPhysicalDamagePercent1<br>AssassinCoinPrefixPhysicalDamagePercent2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-20)% increased Global Physical Damage<br><b>T2</b> (18-30)% increased Global Physical Damage</td><td class="raw"><b>T1</b> physical_damage_+% = 15 to 20<br><b>T2</b> physical_damage_+% = 18 to 30</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Pin Buildup</div><div class="id">AssassinCoinPrefixPinBuildup1<br>AssassinCoinPrefixPinBuildup2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Pin Buildup<br><b>T2</b> (20-35)% increased Pin Buildup</td><td class="raw"><b>T1</b> hit_damage_pin_multiplier_+% = 15 to 25<br><b>T2</b> hit_damage_pin_multiplier_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Pin Duration</div><div class="id">AssassinCoinPrefixPinDuration1<br>AssassinCoinPrefixPinDuration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (5-10)% increased Pin Duration<br><b>T2</b> (8-12)% increased Pin Duration</td><td class="raw"><b>T1</b> pin_duration_+% = 5 to 10<br><b>T2</b> pin_duration_+% = 8 to 12</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Projectile Speed</div><div class="id">AssassinCoinPrefixProjectileSpeed1<br>AssassinCoinPrefixProjectileSpeed2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (12-18)% increased Projectile Speed<br><b>T2</b> (15-22)% increased Projectile Speed</td><td class="raw"><b>T1</b> base_projectile_speed_+% = 12 to 18<br><b>T2</b> base_projectile_speed_+% = 15 to 22</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Remnant Effect</div><div class="id">AssassinCoinPrefixRemnantEffect1<br>AssassinCoinPrefixRemnantEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Remnants you create have (10-15)% increased effect<br><b>T2</b> Remnants you create have (13-18)% increased effect</td><td class="raw"><b>T1</b> remnant_effect_+% = 10 to 15<br><b>T2</b> remnant_effect_+% = 13 to 18</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Remnant Pickup Radius Increase</div><div class="id">AssassinCoinPrefixRemnantPickupRadiusIncrease1<br>AssassinCoinPrefixRemnantPickupRadiusIncrease2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Remnants can be collected from (15-25)% further away<br><b>T2</b> Remnants can be collected from (22-35)% further away</td><td class="raw"><b>T1</b> remnant_pickup_range_+% = 15 to 25<br><b>T2</b> remnant_pickup_range_+% = 22 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Shade Duration</div><div class="id">AssassinCoinPrefixShadeDuration1<br>AssassinCoinPrefixShadeDuration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Shade duration<br><b>T2</b> (20-35)% increased Shade duration</td><td class="raw"><b>T1</b> shade_duration_+% = 15 to 25<br><b>T2</b> shade_duration_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Shade Life</div><div class="id">AssassinCoinPrefixShadeLife1<br>AssassinCoinPrefixShadeLife2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> Shades have (15-25)% increased maximum Life<br><b>T2</b> Shades have (20-35)% increased maximum Life</td><td class="raw"><b>T1</b> shade_maximum_life_+% = 15 to 25<br><b>T2</b> shade_maximum_life_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Skill Effect Duration</div><div class="id">AssassinCoinPrefixSkillEffectDuration1<br>AssassinCoinPrefixSkillEffectDuration2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (8-15)% increased Skill Effect Duration<br><b>T2</b> (12-20)% increased Skill Effect Duration</td><td class="raw"><b>T1</b> skill_effect_duration_+% = 8 to 15<br><b>T2</b> skill_effect_duration_+% = 12 to 20</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Strength</div><div class="id">AssassinCoinPrefixStrength1<br>AssassinCoinPrefixStrength2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> +(10-20) to Strength<br><b>T2</b> +(15-25) to Strength</td><td class="raw"><b>T1</b> additional_strength = 10 to 20<br><b>T2</b> additional_strength = 15 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Stun Damage Increase</div><div class="id">AssassinCoinPrefixStunDamageIncrease1<br>AssassinCoinPrefixStunDamageIncrease2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Stun Buildup<br><b>T2</b> (20-35)% increased Stun Buildup</td><td class="raw"><b>T1</b> hit_damage_stun_multiplier_+% = 15 to 25<br><b>T2</b> hit_damage_stun_multiplier_+% = 20 to 35</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Warcry Speed</div><div class="id">AssassinCoinPrefixWarcrySpeed1<br>AssassinCoinPrefixWarcrySpeed2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (15-25)% increased Warcry Speed<br><b>T2</b> (20-40)% increased Warcry Speed</td><td class="raw"><b>T1</b> warcry_speed_+% = 15 to 25<br><b>T2</b> warcry_speed_+% = 20 to 40</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="prefix rollable">
+<td><div class="name">Withered Effect</div><div class="id">AssassinCoinPrefixWitheredEffect1<br>AssassinCoinPrefixWitheredEffect2</div></td>
+<td>prefix</td><td class="effect"><b>T1</b> (10-15)% increased Withered Magnitude<br><b>T2</b> (14-25)% increased Withered Magnitude</td><td class="raw"><b>T1</b> withered_magnitude_+% = 10 to 15<br><b>T2</b> withered_magnitude_+% = 14 to 25</td>
+<td data-v="0">0</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Altered Flesh Cold To Fire</div><div class="id">AssassinCoinAlteredFleshColdToFire1</div></td>
+<td>suffix</td><td class="effect">(18-30)% of Cold Damage from Hits taken as Fire Damage</td><td class="raw">cold_damage_taken_%_as_fire = 18 to 30</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Altered Flesh Lightning To Fire</div><div class="id">AssassinCoinAlteredFleshLightningToFire1</div></td>
+<td>suffix</td><td class="effect">(18-30)% of Lightning Damage from Hits taken as Fire Damage</td><td class="raw">lightning_damage_taken_%_as_fire = 18 to 30</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Altered Flesh Phys To Fire</div><div class="id">AssassinCoinAlteredFleshPhysToFire1</div></td>
+<td>suffix</td><td class="effect">(6-10)% of Physical Damage from Hits taken as Fire Damage</td><td class="raw">physical_damage_taken_%_as_fire = 6 to 10</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Lead The Crusade</div><div class="id">AssassinCoinLeadTheCrusade1</div></td>
+<td>suffix</td><td class="effect">Skills which require Glory generate 3 Glory every 2 seconds</td><td class="raw">skill_glory_gain_per_2_seconds = 3</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Onewith Winter</div><div class="id">AssassinCoinOnewithWinter1</div></td>
+<td>suffix</td><td class="effect">Enemies take (4-5)% increased Cold Damage for each time you have Consumed Freeze from them in the past 8 seconds</td><td class="raw">enemy_cold_damage_taken_+%_per_freeze_consumed_in_past_8_seconds = 4 to 5</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Righteous Bastion</div><div class="id">AssassinCoinRighteousBastion1</div></td>
+<td>suffix</td><td class="effect">Gain Guard for 4 seconds equal to (10-12)% of Damage Blocked</td><td class="raw">gain_guard_equal_to_%_of_damage_blocked_on_block = 10 to 12</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Bombardment</div><div class="id">AssassinCoinWeaponMasteryBombardment2</div></td>
+<td>suffix</td><td class="effect">Projectiles have (30-50)% additional chance to Chain</td><td class="raw">base_additional_chain_chance_% = 30 to 50</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Consideration</div><div class="id">AssassinCoinWeaponMasteryConsideration1</div></td>
+<td>suffix</td><td class="effect">+(8-10)% to Block chance</td><td class="raw">additional_block_% = 8 to 10</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Consideration</div><div class="id">AssassinCoinWeaponMasteryConsideration3</div></td>
+<td>suffix</td><td class="effect">Fissures Branch an additional time</td><td class="raw">surpassing_chance_%_for_fissures_to_branch = 100</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Conviction</div><div class="id">AssassinCoinWeaponMasteryConviction1</div></td>
+<td>suffix</td><td class="effect">(15-20)% of Blood Loss on enemies Leeched as Life on Killing Blow</td><td class="raw">leech_%_blood_loss_of_target_on_kill = 15 to 20</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Conviction</div><div class="id">AssassinCoinWeaponMasteryConviction2</div></td>
+<td>suffix</td><td class="effect">Physical Damage with Hits is Lucky</td><td class="raw">physical_damage_is_lucky = 1</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Determination</div><div class="id">AssassinCoinWeaponMasteryDetermination1</div></td>
+<td>suffix</td><td class="effect">Intimidate enemies in your Presence on kill</td><td class="raw">chance_to_intimidate_enemies_in_presence_on_killing_blow_% = 100</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Determination</div><div class="id">AssassinCoinWeaponMasteryDetermination2</div></td>
+<td>suffix</td><td class="effect">Parried Debuff lasts for an additional +1 second</td><td class="raw">parry_duration_ms_+ = 1000</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Determination</div><div class="id">AssassinCoinWeaponMasteryDetermination3</div></td>
+<td>suffix</td><td class="effect">Your Strikes are Vampirically Boosted once every 6 seconds</td><td class="raw">assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec = 1</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Malice</div><div class="id">AssassinCoinWeaponMasteryMalice1</div></td>
+<td>suffix</td><td class="effect">Hits with Empowered Attacks Impale</td><td class="raw">empowered_attacks_inflict_impale_X_times_on_hit = 1</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Malice</div><div class="id">AssassinCoinWeaponMasteryMalice2</div></td>
+<td>suffix</td><td class="effect">Ambushing Hits inflict Corrupted Blood equal to (15-25)% of Damage</td><td class="raw">ambushing_strikes_inflict_corrupted_blood_%_damage_dealt = 15 to 25</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Pinpoint</div><div class="id">AssassinCoinWeaponMasteryPinpoint1</div></td>
+<td>suffix</td><td class="effect">(15-20)% more Ignite duration</td><td class="raw">master_at_arms_ignite_duration_+%_final = 15 to 20</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Pinpoint</div><div class="id">AssassinCoinWeaponMasteryPinpoint2</div></td>
+<td>suffix</td><td class="effect">(15-20)% increased Cooldown Recovery Rate</td><td class="raw">base_cooldown_speed_+% = 15 to 20</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Ruin</div><div class="id">AssassinCoinWeaponMasteryRuin2</div></td>
+<td>suffix</td><td class="effect">Generate 1 Glory when you kill an enemy</td><td class="raw">gain_X_glory_when_an_enemy_is_killed = 1</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Ruin</div><div class="id">AssassinCoinWeaponMasteryRuin3</div></td>
+<td>suffix</td><td class="effect">Warcries Empower an additional Attack</td><td class="raw">warcry_empowers_next_x_melee_attacks = 1</td>
+<td data-v="1">1</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Turtle Charm</div><div class="id">AssassinCoinTurtleCharm1</div></td>
+<td>suffix</td><td class="effect">+(2-4)% to maximum Block chance</td><td class="raw">additional_maximum_block_% = 2 to 4</td>
+<td data-v="75">75</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Thaumaturgical Infusion</div><div class="id">AssassinThaumaturgicalInfusion1</div></td>
+<td>suffix</td><td class="effect">+1% to Maximum Fire Resistance per 3 Red Support Gems Socketed</td><td class="raw">maximum_fire_resistance_+1_per_X_corresponding_support = 3</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Thaumaturgical Infusion</div><div class="id">AssassinThaumaturgicalInfusion2</div></td>
+<td>suffix</td><td class="effect">+1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed</td><td class="raw">maximum_lightning_resistance_+1_per_X_corresponding_support = 3</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Assassin Thaumaturgical Infusion</div><div class="id">AssassinThaumaturgicalInfusion3</div></td>
+<td>suffix</td><td class="effect">+1% to Maximum Cold Resistance per 3 Blue Support Gems Socketed</td><td class="raw">maximum_cold_resistance_+1_per_X_corresponding_support = 3</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Defensive Styles</div><div class="id">AssassinCoinDefensiveStyles1</div></td>
+<td>suffix</td><td class="effect">Deflecting grants a Frenzy Charge if you haven&#x27;t Deflected Recently</td><td class="raw">gain_a_frenzy_charge_when_you_deflect_if_you_havent_gained_a_frenzy_charge_recently = 1</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Fromthe Ashes</div><div class="id">AssassinCoinFromtheAshes1</div></td>
+<td>suffix</td><td class="effect">Ignites you inflict spread to other Enemies that / stay within 1.5 metres for 0.5 seconds</td><td class="raw">ignite_proliferation_radius_15 = 1</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Nowand Again Repeat</div><div class="id">AssassinCoinNowandAgainRepeat1</div></td>
+<td>suffix</td><td class="effect">Cascadable Spells have (8-10)% chance to Echo<br>Repeatable Spells have (8-10)% chance to Repeat an additional time</td><td class="raw">ascendancy_spell_deja_vu_skill_echo_chance_% = 8 to 10<br>ascendancy_spell_deja_vu_spell_%_chance_to_reoccur_an_additional_time = 8 to 10</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">The Storm Lord</div><div class="id">AssassinCoinTheStormLord1</div></td>
+<td>suffix</td><td class="effect">Lightning damage from Hits does not Contribute to Shock Chance<br>Lightning damage from Hits Contributes to Electrocution Buildup</td><td class="raw">lightning_damage_cannot_shock = 1<br>base_lightning_damage_can_electrocute = 1</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Turningofthe Seasons Exposure</div><div class="id">AssassinCoinTurningoftheSeasonsExposure1</div></td>
+<td>suffix</td><td class="effect">Gain 10% of Physical Damage as Extra Damage of a random Element<br>(10-20)% increased Exposure Effect</td><td class="raw">non_skill_base_physical_damage_%_to_gain_as_random_element = 10<br>exposure_effect_+% = 10 to 20</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Bombardment</div><div class="id">AssassinCoinWeaponMasteryBombardment1</div></td>
+<td>suffix</td><td class="effect">Repeatable Attacks have (10-15)% chance to Repeat an additional time</td><td class="raw">repeatable_attacks_repeat_chance_% = 10 to 15</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Conviction</div><div class="id">AssassinCoinWeaponMasteryConviction3</div></td>
+<td>suffix</td><td class="effect">Final Strikes can be performed twice in succession</td><td class="raw">repeat_last_step_of_combo_attack = 1</td>
+<td data-v="76">76</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Martial Master</div><div class="id">AssassinCoinMartialMaster1</div></td>
+<td>suffix</td><td class="effect">Gain Combo from all Attack Hits</td><td class="raw">can_gain_combo_from_any_attack_hit = 1</td>
+<td data-v="78">78</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Martial Master</div><div class="id">AssassinCoinMartialMaster2</div></td>
+<td>suffix</td><td class="effect">Skills can build and retain Combo regardless of Weapon Set</td><td class="raw">share_combo_across_weapon_sets_and_weapon_types = 1</td>
+<td data-v="78">78</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Hulking Form</div><div class="id">AssassinCoinHulkingForm1</div></td>
+<td>suffix</td><td class="effect">(10-14)% increased effect of Small Passive Skills</td><td class="raw">small_passives_effect_+% = 10 to 14</td>
+<td data-v="79">79</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Storms Recollection Remnant Effect</div><div class="id">AssassinCoinStormsRecollectionRemnantEffect1</div></td>
+<td>suffix</td><td class="effect">Remnants you create have (40-50)% increased effect</td><td class="raw">remnant_effect_+% = 40 to 50</td>
+<td data-v="79">79</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Unnammed Heartwood Combined</div><div class="id">AssassinCoinUnnammedHeartwoodCombined1</div></td>
+<td>suffix</td><td class="effect">+1 to maximum number of Summoned Totems<br>(20-50)% increased Cost Efficiency of Skills used by Totems</td><td class="raw">number_of_additional_totems_allowed = 1<br>skills_used_by_totem_cost_efficiency_+% = 20 to 50</td>
+<td data-v="79">79</td><td>1</td></tr><tr class="suffix rollable">
+<td><div class="name">Weapon Mastery: Consideration</div><div class="id">AssassinCoinWeaponMasteryConsideration2</div></td>
+<td>suffix</td><td class="effect">8% increased Spirit</td><td class="raw">spirit_+% = 8</td>
+<td data-v="79">79</td><td>1</td></tr></tbody></table>
+<script>
+const f=()=>{const q=document.getElementById('q').value.toLowerCase();let n=0;
+for(const tr of document.querySelectorAll('tbody tr')){
+ const ok=tr.textContent.toLowerCase().includes(q)
+  &&(tr.classList.contains('suffix')?suf.checked:pre.checked)
+  &&(dead.checked||tr.classList.contains('rollable'));
+ tr.style.display=ok?'':'none';n+=ok}
+document.getElementById('n').textContent=n+' shown'};
+let dir={};
+document.querySelectorAll('thead th').forEach((th,i)=>th.addEventListener('click',()=>{
+ const tb=document.querySelector('tbody');dir[i]=!dir[i];
+ const val=tr=>{const c=tr.children[i];return c.dataset.v!==undefined?+c.dataset.v:c.textContent.toLowerCase()};
+ [...tb.rows].sort((a,b)=>{const x=val(a),y=val(b);return (x<y?-1:x>y?1:0)*(dir[i]?1:-1)}).forEach(r=>tb.appendChild(r));
+ document.querySelectorAll('thead th').forEach(h=>h.textContent=h.textContent.replace(/ [▲▼]$/,''));
+ th.textContent+=dir[i]?' ▲':' ▼'}));
+for(const id of ['q','suf','pre','dead'])document.getElementById(id).addEventListener('input',f);f();
+</script>
